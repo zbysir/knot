@@ -4,13 +4,15 @@
 # its Go API changes between releases, while the CLI and config schema are the
 # supported interface. Upgrading is a one-line version bump here.
 #
-# It is built from a fork, for one patch: upstream Reality drops the client
+# It is built from a fork. First patch: upstream Reality drops the client
 # address when it forwards an unauthenticated connection to the fallback, so a
 # fallback that serves real websites sees every visitor as one internal address.
-# The fork adds `reality.handshake.proxy_protocol`; everything else tracks the
-# upstream tag the version below is based on.
+# The fork adds `reality.handshake.proxy_protocol`, and bounds how long a
+# fallback connection may sit idle (upstream leaks one per vanished client,
+# which OOM-killed the proxy behind yy-hk's fallback every few hours);
+# everything else tracks the upstream tag the version below is based on.
 ARG SINGBOX_REPO=https://github.com/zbysir/sing-box.git
-ARG SINGBOX_VERSION=1.13.15-proxyproto.1
+ARG SINGBOX_VERSION=1.13.15-proxyproto.2
 
 # Builder stages pin to BUILDPLATFORM and cross-compile via GOOS/GOARCH.
 # Running them under QEMU emulation instead also works, but compiling sing-box
